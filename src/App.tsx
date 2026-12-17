@@ -783,6 +783,7 @@ export function App() {
                             </span>
                           </div>
                           <WeightChart
+                            hasHistory={data.weights.length > 0}
                             weights={data.weights.filter((w) => {
                               const cutoff = new Date();
                               cutoff.setDate(cutoff.getDate() - period);
@@ -1364,11 +1365,19 @@ function WeightForm({ save, onSaved }: { save: Save; onSaved: () => void }) {
     </form>
   );
 }
-function WeightChart({ weights }: { weights: Data["weights"] }) {
+function WeightChart({
+  weights,
+  hasHistory,
+}: {
+  weights: Data["weights"];
+  hasHistory: boolean;
+}) {
   if (!weights.length)
     return (
       <p className="empty">
-        Добавьте первый замер — начнём отслеживать динамику.
+        {hasHistory
+          ? "За выбранный период замеров нет. Выберите другой период."
+          : "Добавьте первый замер — начнём отслеживать динамику."}
       </p>
     );
   const values = weights.map((w) => w.value.kg),

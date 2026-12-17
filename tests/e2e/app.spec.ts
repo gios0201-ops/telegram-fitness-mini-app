@@ -9,6 +9,7 @@ async function nav(page: Page, label: string) {
 test("демо: профиль, PPL, рабочие веса, график и сохранение после перезагрузки", async ({
   page,
 }) => {
+  await page.clock.setFixedTime(new Date("2026-12-10T12:00:00Z"));
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("./");
@@ -53,6 +54,8 @@ test("демо: профиль, PPL, рабочие веса, график и с
   await page.getByLabel("Дата замера").fill("2026-10-08");
   await page.getByLabel("Масса, кг").fill("80.5");
   await page.getByRole("button", { name: "Сохранить замер" }).click();
+  await expect(page.getByText(/За выбранный период замеров нет/)).toBeVisible();
+  await page.getByLabel("Период прогресса").selectOption({ label: "Всё время" });
   await expect(page.getByRole("img", { name: /График массы/ })).toBeVisible();
   await expect(
     page.getByRole("cell", { name: "80.5 кг", exact: true }),
@@ -63,6 +66,7 @@ test("демо: профиль, PPL, рабочие веса, график и с
   ).toBeVisible();
   await page.reload();
   await nav(page, "Прогресс");
+  await page.getByLabel("Период прогресса").selectOption({ label: "Всё время" });
   await expect(page.getByRole("img", { name: /График массы/ })).toBeVisible();
   expect(
     await page.evaluate(
