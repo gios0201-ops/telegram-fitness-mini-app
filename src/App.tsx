@@ -13,6 +13,7 @@ import {
   today,
   volume,
   weightSchema,
+  weightsInPeriod,
   type Data,
   type Day,
   type Exercise,
@@ -230,6 +231,7 @@ export function App() {
   }
   const n = data ? nutrition(data.profile) : undefined;
   const disabled = busy || blocked;
+  const visibleWeights = data ? weightsInPeriod(data.weights, period) : [];
   const weightChange =
     data && data.weights.length > 1
       ? data.weights.at(-1)!.value.kg - data.weights[0].value.kg
@@ -759,7 +761,7 @@ export function App() {
                               <option value={7}>7 дней</option>
                               <option value={30}>30 дней</option>
                               <option value={90}>90 дней</option>
-                              <option value={99999}>Всё время</option>
+                              <option value={0}>Всё время</option>
                             </select>
                           </div>
                           <div className="weight-summary">
@@ -768,30 +770,14 @@ export function App() {
                               <small>кг</small>
                             </strong>
                             <span>
-                              {(() => {
-                                const cutoff = new Date();
-                                cutoff.setDate(cutoff.getDate() - period);
-                                const list = data.weights.filter(
-                                  (w) =>
-                                    w.value.date >=
-                                    cutoff.toISOString().slice(0, 10),
-                                );
-                                return list.length > 1
-                                  ? `${(list.at(-1)!.value.kg - list[0].value.kg).toFixed(1)} кг за период`
-                                  : "Недостаточно замеров для сравнения";
-                              })()}
+                              {visibleWeights.length > 1
+                                ? `${(visibleWeights.at(-1)!.value.kg - visibleWeights[0].value.kg).toFixed(1)} кг за период`
+                                : "Недостаточно замеров для сравнения"}
                             </span>
                           </div>
                           <WeightChart
                             hasHistory={data.weights.length > 0}
-                            weights={data.weights.filter((w) => {
-                              const cutoff = new Date();
-                              cutoff.setDate(cutoff.getDate() - period);
-                              return (
-                                w.value.date >=
-                                cutoff.toISOString().slice(0, 10)
-                              );
-                            })}
+                            weights={visibleWeights}
                           />
                           <button
                             className="primary"

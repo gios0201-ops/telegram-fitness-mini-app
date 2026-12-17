@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { Repository, type Store } from "../src/storage";
 import {
   analysis,
@@ -8,7 +8,7 @@ import {
   type SetValue,
 } from "../src/journal";
 import { defaultPlan } from "../src/catalog";
-import { initialPlan, type Data } from "../src/domain";
+import { initialPlan } from "../src/domain";
 const date = "2026-10-12";
 function memory(): Store {
   const map = new Map<string, string>();

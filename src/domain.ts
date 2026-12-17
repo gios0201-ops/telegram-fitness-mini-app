@@ -209,9 +209,24 @@ export type Data = {
   schedule?: (Day | null)[];
   savedPlan?: boolean;
 };
-export function today() {
-  const d = new Date();
+function localDate(d: Date) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+export function today() {
+  return localDate(new Date());
+}
+
+// Dates in the journal are local calendar days. Include today as day one.
+export function weightsInPeriod(
+  weights: Data["weights"],
+  days: number,
+  now = new Date(),
+) {
+  if (days === 0) return weights;
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - days + 1);
+  const first = localDate(start);
+  const last = localDate(now);
+  return weights.filter(({ value }) => value.date >= first && value.date <= last);
 }
 export function volume(s: Session) {
   return s.exercises.reduce(
