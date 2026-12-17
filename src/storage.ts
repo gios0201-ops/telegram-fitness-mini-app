@@ -113,6 +113,7 @@ import {
   projectJournal,
   type JournalEvent,
 } from "./journal";
+export const scheduleSlot = "fit_v2_schedule";
 const prefix = "fit_v1_";
 const owned = (key: string) =>
   key.startsWith(prefix) ||
@@ -192,7 +193,7 @@ export class Repository {
           days[key.slice("fit_v2_plan_".length) as Day] =
             dayPlanSchema.parse(v);
           data.savedPlan = true;
-        } else if (key === "fit_v2_schedule")
+        } else if (key === scheduleSlot)
           data.schedule = scheduleSchema.parse(v);
         else if (key.startsWith("fit_v2_log_"))
           events.push(...journalPageSchema.parse(v).events);

@@ -31,7 +31,7 @@ import { NutritionDiary } from "./NutritionDiary";
 import { ExerciseScreen, MuscleDiagram, type Draft } from "./ExerciseScreen";
 import { catalog, ranges, defaultPlan, exerciseGroup } from "./catalog";
 import { archivedExercises, analysis, scheduleSchema } from "./journal";
-import { Repository } from "./storage";
+import { Repository, scheduleSlot } from "./storage";
 type Tab = "Сегодня" | "Тренировки" | "Прогресс" | "Профиль" | "Питание";
 type Save = (action: (repo: Repository) => Promise<void>) => Promise<boolean>;
 const tabs: Tab[] = ["Сегодня", "Тренировки", "Питание", "Прогресс", "Профиль"];
@@ -1432,7 +1432,7 @@ function ScheduleForm({
       <form
         onSubmit={async (e) => {
           e.preventDefault();
-          await save((r) => r.save("fit_v2_schedule", value, scheduleSchema));
+          await save((r) => r.save(scheduleSlot, value, scheduleSchema));
         }}
       >
         <fieldset disabled={disabled}>
