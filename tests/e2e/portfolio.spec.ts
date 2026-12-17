@@ -4,9 +4,7 @@ test("portfolio loads its assets and fits phone and desktop screens", async ({
   page,
 }) => {
   await page.goto("./portfolio/");
-  await expect(
-    page.getByRole("heading", { name: /Веб-сервисы/ }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Разработка/ })).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Написать в Telegram" }),
   ).toHaveAttribute("href", "https://t.me/KEgor_IT");
@@ -24,18 +22,19 @@ test("portfolio loads its assets and fits phone and desktop screens", async ({
   }
 });
 
-test("portfolio switches the invoice example and links to the fitness app", async ({
+test("portfolio explains the approach and offers direct contact without project links", async ({
   page,
 }) => {
   await page.goto("./portfolio/");
-  const result = page.getByRole("button", { name: "Результат" });
-  await result.click();
-  await expect(result).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#output")).toContainText('"total": 40000');
-  await expect(page.locator("#source")).toBeHidden();
-  await page.getByRole("button", { name: "Документ" }).click();
-  await expect(page.locator("#source")).toBeVisible();
-  await expect(page.locator("#output")).toBeHidden();
-  await page.getByRole("link", { name: "Открыть демо" }).click();
-  await expect(page.getByText("Становись сильнее")).toBeVisible();
+  await page.getByRole("link", { name: "Как я работаю" }).click();
+  await expect(page).toHaveURL(/#approach$/);
+  await expect(page.getByRole("listitem")).toHaveCount(3);
+  await expect(
+    page.getByRole("link", { name: "Обсудить задачу" }),
+  ).toHaveAttribute("href", "https://t.me/KEgor_IT");
+  await expect(
+    page.locator("main a:not([href^='#']):not([href='https://t.me/KEgor_IT'])"),
+  ).toHaveCount(0);
+  await page.getByRole("link", { name: "Наверх" }).click();
+  await expect(page).toHaveURL(/#top$/);
 });
