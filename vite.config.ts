@@ -4,6 +4,9 @@ export default defineConfig({
   define: {
     __BUILD_COMMIT__: JSON.stringify(process.env.GITHUB_SHA || "local"),
   },
+  build: {
+    rolldownOptions: { input: ["index.html", "portfolio/index.html"] },
+  },
   plugins: [
     react(),
     {

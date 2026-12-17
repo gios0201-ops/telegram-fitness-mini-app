@@ -174,3 +174,5 @@ npm run setup:bot -- --apply
 - [Telegram Web Apps SDK npm wrapper](https://github.com/twa-dev/SDK)
 - [GitHub Pages: собственный workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 - [Миффлин—Сан Жеор: исходная публикация](https://pubmed.ncbi.nlm.nih.gov/2305711/)
+
+[Портфолио автора](https://gios0201-ops.github.io/telegram-fitness-mini-app/portfolio/)
