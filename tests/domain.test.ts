@@ -6,6 +6,7 @@ import {
   dateSchema,
   sessionSchema,
   volume,
+  weightsInPeriod,
 } from "../src/domain";
 describe("Питание", () => {
   it("демо: Миффлин, TDEE, профицит и БЖУ", () => {
@@ -66,4 +67,25 @@ it("считает рабочий объём по каждому подходу"
     ],
   });
   expect(volume(s)).toBe(870);
+});
+
+describe("Периоды графика массы", () => {
+  const dates = ["2023-12-27", "2023-12-28", "2024-01-03", "2024-01-04"];
+  const rows = dates.map((date) => ({ key: date, value: { date, kg: 80 } }));
+  it("считает ровно семь местных дат, включая сегодня, при смене года", () => {
+    for (const hour of [0, 1, 12, 23]) {
+      const now = new Date(2024, 0, 3, hour, 30);
+      expect(weightsInPeriod(rows, 7, now)).toEqual(rows.slice(1, 3));
+    }
+  });
+  it("учитывает 29 февраля", () => {
+    const now = new Date(2024, 2, 1, 1);
+    const entries = ["2024-01-31", "2024-02-01"].map((date) => ({
+      key: date, value: { date, kg: 80 },
+    }));
+    expect(weightsInPeriod(entries, 30, now)).toEqual(entries.slice(1));
+  });
+  it("показывает всю историю без искусственного ограничения", () => {
+    expect(weightsInPeriod(rows, 0)).toEqual(rows);
+  });
 });

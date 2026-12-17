@@ -1,14 +1,16 @@
 # Публикация и проверка версии
 
-12 октября 2026 года. Публикация доработки разрешена пользователем после успешных проверок. Используется только существующий репозиторий этого приложения.
+При изменении `main` [GitHub Actions](https://github.com/gios0201-ops/telegram-fitness-mini-app/actions/workflows/pages.yml) проверяет код, запускает браузерные сценарии в двух режимах и публикует сборку на Pages. В pull request публикация отключена.
 
-Новая сборка публикует [release.json](https://gios0201-ops.github.io/telegram-fitness-mini-app/release.json) с полным commit SHA из `GITHUB_SHA`. В интерфейсе SHA показан внизу страницы. Чтобы определить фактически опубликованную ревизию, сравните этот файл с `head_sha` последнего успешного [Pages workflow](https://github.com/gios0201-ops/telegram-fitness-mini-app/actions/workflows/pages.yml): jobs `test-build` и `deploy` должны быть успешными. Затем проверьте HTTPS HTML/JS/CSS и откройте вкладку «Питание», программу 8/8/7 и отдельный экран упражнения. Наличие локальных изменений или одного успешного build job не доказывает публикацию.
+1. Убедитесь, что для нужного коммита завершились `test-build` и `deploy`.
+2. Сравните поле `commit` в [release.json](https://gios0201-ops.github.io/telegram-fitness-mini-app/release.json) с SHA коммита. Первые 12 символов видны внизу страницы.
+3. Откройте [демо](https://gios0201-ops.github.io/telegram-fitness-mini-app/), перейдите в план тренировок и проверьте запись подхода после перезагрузки.
 
-Настройки ObolonkoGYM не изменяются. Workflow Pages сохранён, одноразовый setup-бота не запускается. Локальная проверка новой версии описана в [verification.md](verification.md), хранение — в [training-compatibility.md](training-compatibility.md).
+Публикация Pages не меняет настройки бота. [Проверка в Telegram](verification.md) требует запуска в самом клиенте.
 
 ## Исторический отчёт первой публикации
 
-Создан отдельный публичный репозиторий; остальные репозитории не изменялись. Числа и ссылки ниже относятся к первой версии.
+Числа и ссылки ниже относятся к первой версии.
 
 - Репозиторий: https://github.com/gios0201-ops/telegram-fitness-mini-app
 - Mini App: https://gios0201-ops.github.io/telegram-fitness-mini-app/

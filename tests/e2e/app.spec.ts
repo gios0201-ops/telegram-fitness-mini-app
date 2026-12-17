@@ -266,3 +266,29 @@ test("Telegram: ошибка записи питания сохраняет фо
   await expect(page.getByText("Сохранено", { exact: true })).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
 });
+
+test.describe("График по местному календарю", () => {
+  test.use({ timezoneId: "Europe/Moscow" });
+  test("семь дней дают одинаковые точки и разницу ночью и днём", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-17T01:30:00+03:00"));
+    await page.goto("./");
+    await nav(page, "Прогресс");
+    for (const [date, kg] of [["2026-12-10", "77"], ["2026-12-11", "80"], ["2026-12-17", "81"]]) {
+      await page.getByRole("button", { name: "Добавить замер" }).click();
+      await page.getByLabel("Дата замера").fill(date);
+      await page.getByLabel("Масса, кг").fill(kg);
+      await page.getByRole("button", { name: "Сохранить замер" }).click();
+      await expect(page.getByRole("button", { name: "Добавить замер" })).toBeVisible();
+    }
+    for (const time of ["01:30", "12:00"]) {
+      await page.clock.setFixedTime(new Date(`2026-12-17T${time}:00+03:00`));
+      await page.reload();
+      await nav(page, "Прогресс");
+      await page.getByLabel("Период прогресса").selectOption("7");
+      await expect(page.locator(".chart circle title")).toHaveText([
+        "2026-12-11: 80 кг", "2026-12-17: 81 кг",
+      ]);
+      await expect(page.getByText("1.0 кг за период")).toBeVisible();
+    }
+  });
+});
