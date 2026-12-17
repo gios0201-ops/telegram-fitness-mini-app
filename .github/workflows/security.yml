@@ -20,7 +20,13 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/scan"
           git checkout-index --all --prefix="$RUNNER_TEMP/scan/"
-          docker run --rm --network none -v "$RUNNER_TEMP/scan:/src:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 dir /src --no-banner --redact
+          mkdir "$RUNNER_TEMP/findings"
+          result=0
+          docker run --rm --network none -v "$RUNNER_TEMP/scan:/src:ro" -v "$RUNNER_TEMP/findings:/out" ghcr.io/gitleaks/gitleaks:v8.24.3 dir /src --no-banner --redact --report-path=/out/report.json || result=$?
+          if [ -f "$RUNNER_TEMP/findings/report.json" ]; then
+            jq -r '.[] | [.File, .StartLine, .RuleID] | @tsv' "$RUNNER_TEMP/findings/report.json"
+          fi
+          exit "$result"
   dependencies:
     runs-on: ubuntu-latest
     timeout-minutes: 10
