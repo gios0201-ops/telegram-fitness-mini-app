@@ -1,8 +1,8 @@
 # Рост · Дневник тренировок и питания
 
-Telegram Mini App для тех, кто ведёт журнал в зале. Откройте упражнение, подставьте вес и повторы из прошлого подхода и запишите новый результат. Дневник покажет динамику, даже если позже переименовать упражнение.
+В Telegram Mini App можно записывать подходы, следить за прогрессом и вести дневник питания. Откройте упражнение, подставьте вес и повторы из прошлого подхода и сохраните новый результат. История останется с вами даже после переименования упражнения.
 
-**[Попробовать без регистрации](https://gios0201-ops.github.io/telegram-fitness-mini-app/)** · [Запуск](#локальный-запуск) · [Как устроен журнал](docs/training-compatibility.md) · [Проверки в GitHub Actions](https://github.com/gios0201-ops/telegram-fitness-mini-app/actions/workflows/pages.yml)
+**[Открыть демо без регистрации](https://gios0201-ops.github.io/telegram-fitness-mini-app/)** · [Локальный запуск](#локальный-запуск) · [Как устроен журнал](docs/training-compatibility.md) · [GitHub Actions](https://github.com/gios0201-ops/telegram-fitness-mini-app/actions/workflows/pages.yml)
 
 <p align="center">
   <img src="docs/screens/plan.png" width="31%" alt="План тренировки с упражнениями по группам мышц">
