@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta
+      name="description"
+      content="Егор Казанцев. Разработка веб-сервисов и Telegram Mini Apps. Дневник тренировок «Рост» и автоматизация обработки документов."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Егор Казанцев · Веб-разработка и автоматизация</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#projects">К проектам</a>
+    <header class="frame">
+      <a class="brand" href="#top"
+        ><img src="./mark.svg" width="36" height="36" alt="" />Егор Казанцев</a
+      >
+      <nav aria-label="Основное меню">
+        <a href="#projects">Проекты</a><a href="#stack">Стек</a>
+        <a class="pill" href="https://github.com/gios0201-ops"
+          >GitHub <span class="external" aria-hidden="true">↑</span></a
+        >
+      </nav>
+    </header>
+    <main class="frame">
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <div class="overline"><i></i> Fullstack-разработчик</div>
+          <h1 id="title">Веб-сервисы<br />и <em>автоматизация</em></h1>
+          <p>
+            Разрабатываю приложения для Telegram и сервисы для работы с
+            документами. Проектирую интерфейс, пишу API и настраиваю
+            автоматические проверки перед выпуском.
+          </p>
+          <div class="links">
+            <a class="secondary" href="#projects"
+              >Мои проекты <span aria-hidden="true">↓</span></a
+            ><a class="primary" href="https://t.me/KEgor_IT"
+              >Написать в Telegram
+              <span class="external" aria-hidden="true">↑</span></a
+            >
+          </div>
+        </div>
+        <img
+          class="layers"
+          src="./layers.svg"
+          width="560"
+          height="480"
+          alt=""
+        />
+      </section>
+      <section aria-labelledby="projects">
+        <h2 id="projects">Избранные проекты</h2>
+        <article class="project growth">
+          <div class="info">
+            <div class="overline">01 &nbsp; / &nbsp; Telegram Mini App</div>
+            <h3>Рост</h3>
+            <p>
+              Дневник тренировок и питания. Во время тренировки можно повторить
+              прошлый подход одним нажатием, а после посмотреть, как изменились
+              результаты.
+            </p>
+            <p>
+              Привязал историю к постоянному идентификатору упражнения. Даже
+              если изменить его название, записи сохранятся.
+            </p>
+            <ul class="tags">
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>CloudStorage</li>
+            </ul>
+            <div class="links">
+              <a class="primary" href="../"
+                >Открыть демо
+                <span class="external" aria-hidden="true">↑</span></a
+              ><a
+                class="secondary"
+                href="https://github.com/gios0201-ops/telegram-fitness-mini-app"
+                >Исходный код
+                <span class="external" aria-hidden="true">↑</span></a
+              >
+            </div>
+          </div>
+          <div class="screens">
+            <img
+              src="../docs/screens/plan.png"
+              alt="План тренировки с упражнениями на грудь"
+              width="390"
+              height="844"
+            />
+            <img
+              src="../docs/screens/progress.png"
+              alt="График массы тела по датам на демонстрационных данных"
+              width="390"
+              height="844"
+            />
+          </div>
+        </article>
+        <article class="project documents">
+          <div class="info">
+            <div class="overline">02 &nbsp; / &nbsp; Закрытый проект</div>
+            <h3>Анализ документов</h3>
+            <p>
+              Сервис извлекает текст из PDF и сканов. По документу можно
+              задавать вопросы, сравнивать ответы моделей и выгружать результат
+              в пяти форматах.
+            </p>
+            <p>
+              Разделил распознавание и анализ на две очереди. При повторном
+              запросе сервис использует сохранённый текст и пропускает
+              распознавание.
+            </p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>FastAPI</li>
+              <li>OCR</li>
+              <li>Docker</li>
+            </ul>
+          </div>
+          <div class="sample">
+            <div
+              class="switch"
+              role="group"
+              aria-label="Пример обработки документа"
+            >
+              <button type="button" aria-pressed="true" aria-controls="source">
+                Документ
+              </button>
+              <button type="button" aria-pressed="false" aria-controls="output">
+                Результат
+              </button>
+            </div>
+            <div class="sample-body" aria-live="polite">
+              <div id="source">
+                <div class="dochead">
+                  <strong>Счёт № 0241</strong><span>17.12.2026</span>
+                </div>
+                <p>Поставка оборудования</p>
+                <div class="line"><span>Монитор × 2</span><b>34 000 ₽</b></div>
+                <div class="line"><span>Кронштейн × 2</span><b>6 000 ₽</b></div>
+                <div class="line total"><span>Итого</span><b>40 000 ₽</b></div>
+              </div>
+              <div id="output" hidden>
+                <div class="dochead">
+                  <strong>Данные счёта</strong><span>JSON</span>
+                </div>
+                <pre>
+{
+  "number": "0241",
+  "date": "2026-12-17",
+  "items": 2,
+  "total": 40000,
+  "currency": "RUB"
+}</pre>
+              </div>
+            </div>
+            <small>Пример на вымышленных данных</small>
+          </div>
+        </article>
+      </section>
+      <section class="tools" aria-labelledby="stack">
+        <h2 id="stack">С чем работаю</h2>
+        <dl>
+          <div>
+            <dt>Интерфейсы</dt>
+            <dd>TypeScript, React, Vite, Telegram Mini Apps</dd>
+          </div>
+          <div>
+            <dt>Сервисы и данные</dt>
+            <dd>Python, FastAPI, SQLAlchemy, SQLite, PostgreSQL</dd>
+          </div>
+          <div>
+            <dt>Проверки и выпуск</dt>
+            <dd>Vitest, Playwright, Docker, GitHub Actions</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <footer class="frame">
+      <a class="brand" href="#top"
+        ><img src="./mark.svg" width="30" height="30" alt="" />Егор Казанцев</a
+      >
+      <a class="contact" href="https://t.me/KEgor_IT"
+        >Telegram @KEgor_IT
+        <span class="external" aria-hidden="true">↑</span></a
+      >
+      <a class="up" href="#top" aria-label="Наверх">↑</a>
+    </footer>
+    <script type="module" src="./example.js"></script>
+  </body>
+</html>
