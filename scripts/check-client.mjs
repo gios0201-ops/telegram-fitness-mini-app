@@ -17,7 +17,8 @@ async function scan(dir) {
   }
 }
 await scan("src");
+await scan("v2/src");
 await scan("dist");
 console.log(
-  "Клиентский source и dist: секреты/Bot API не найдены (проверка известных шаблонов).",
+  "Клиентский source (src, v2/src) и dist (вместе с dist/v2): секреты/Bot API не найдены (проверка известных шаблонов).",
 );

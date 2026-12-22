@@ -21,10 +21,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Бета РОСТ 2.0 (v2/): свои зависимости по своему lock; React/Vite/TS/Playwright берутся из корня.
+      - run: npm --prefix v2 ci
       - run: npm run check:publish
       - run: npm test
+      - run: npm --prefix v2 run typecheck
+      - run: npm --prefix v2 test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - run: npm --prefix v2 run test:e2e
       - name: Build for repository or user Pages
         env:
           REPO_NAME: ${{ github.event.repository.name }}
@@ -36,6 +41,16 @@ jobs:
           fi
           echo "VITE_BASE_PATH=$VITE_BASE_PATH" >> "$GITHUB_ENV"
           npm run build
+      - name: Build beta v2 into dist/v2
+        run: |
+          export V2_BASE="${VITE_BASE_PATH%/}/v2/"
+          echo "V2_BASE=$V2_BASE"
+          npm --prefix v2 run build
+          grep -q "src=\"${V2_BASE}assets/" v2/dist/index.html || { echo "v2/dist/index.html не ссылается на ${V2_BASE}assets/"; exit 1; }
+          test ! -e dist/v2 || { echo "dist/v2 уже существует в корневой сборке"; exit 1; }
+          mkdir dist/v2
+          cp -R v2/dist/. dist/v2/
+          test -f dist/index.html -a -f dist/release.json -a -f dist/portfolio/index.html -a -f dist/v2/index.html
       - name: Test built Pages path
         env:
           E2E_PRODUCTION: "1"
